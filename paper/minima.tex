@@ -1,0 +1,104 @@
+\newpage
+\appendix
+\section{The least possible number of cells per line}
+Let $m(P)$ be the smallest positive integer that can occur as the common
+row and column count in a magic square for $P$, over boards of all sizes.
+This parameter differs from the number of copies. For a board of side $n$
+and line count $c$, the number of copies is $nc/7$.
+
+\textbf{Theorem.} The three exact minima, in the order of Figure~\ref{shapes}, are
+\[
+ m(P_3)=11,\qquad m(P_2)=18,\qquad m(P_1)=14.
+\]
+The middle and right boards of Figure~\ref{boards} attain their respective
+minima. A $140\times140$ board containing 220 copies of $P_3$ attains
+$c=11$; its coordinates are in \texttt{left-eleven.json}.
+In particular the minimum line count for $P_3$ is attained here with more
+pieces than the 132 used in the smaller $42\times42$ example.
+
+\subsection*{A finite graph that tests all board sizes}
+Fix a shape $P_k$ and a positive integer $c$. When its occupied cells are
+projected onto either axis, a tile contributes a shifted long vector $F_k$
+or $F_k^*$, or a shifted short vector $G=(1,5,1)$. Writing
+$F_k=(2,h_1,h_2,h_3,1)$, scan the lines of a putative board from one end
+to the other. Immediately before line $t$ let $u=(a,b,d,e)$ record the
+contributions to lines $t,t+1,t+2,t+3$ from profiles already started.
+At each line the number of new starts must fill the deficit:
+\[
+ 2f+r+g=c-a,\qquad f,r,g\in\mathbb Z_{\ge0}.
+\]
+Here $f,r,g$ count starts of $F_k,F_k^*,G$, respectively. The successor
+state $v$ and the integer edge weight $w$ are
+\[
+\begin{aligned}
+v={}&\bigl(b+h_1f+h_3r+5g,\ d+h_2(f+r)+g,\
+                e+h_3f+h_1r,\ f+2r\bigr),\\
+w={}& f+r-g .
+\end{aligned}
+\]
+Discard a transition if any entry of $v$ exceeds $c$. All visited states
+therefore belong to $\{0,\ldots,c\}^4$. At the first line the state is
+$0=(0,0,0,0)$, and it must return to $0$ after the final line, since tiles
+cannot extend beyond the board. A projection of any positive-area packing
+thus determines a nonempty closed walk from zero.
+
+The total weight of the row walk equals the number of long profiles on
+that axis minus the number of short ones. The analogous column walk has
+the opposite weight: each physical tile is long on one axis and short
+on the other. Thus if every nonempty closed walk from zero has strictly
+positive weight, the two projections cannot come from one packing.
+The same impossibility holds if no such walk exists.
+
+\newpage
+\subsection*{Exclusion certificate}
+Keep the states reachable from zero from which zero can also be reached.
+If this subgraph has no edges, no positive-length return walk exists.
+Otherwise a certificate consists of an integer function $p$ on its states
+satisfying, on every retained edge,
+\[
+       p(v)-p(u)\ \le\ 2w(u,v)-\mathbf{1}_{\{u=0\}} .
+\]
+Along a closed walk the left side telescopes to zero. A nonempty walk
+starting at zero has at least one departure from zero, so its total
+weight is strictly positive. This rules out a packing at count $c$.
+
+For each integer $c$ below the claimed minimum, the checker generates
+every possible edge by the recurrence on the preceding page, then runs
+forward and reverse reachability. It starts all $p$ values at zero and
+repeatedly lowers $p(v)$ to $p(u)+2w-\mathbf{1}_{\{u=0\}}$ if this
+improves it. It finally regenerates every retained edge and checks the
+displayed inequality directly using integers. Thus the certificate
+does not rely on trusting the convergence test.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Shape & Excluded $c$ with return edges & Retained states & Retained edges\\\midrule
+$P_2$ & 9 & 259 & 334\\
+$P_1$ & 2 & 7 & 7\\
+      & 4 & 12 & 13\\
+      & 6 & 12 & 13\\
+      & 8 & 163 & 211\\
+      & 10 & 331 & 494\\
+      & 12 & 609 & 1,055\\\bottomrule
+\end{tabular}
+\end{center}
+
+All other examined counts give one retained state and no edges: these
+are $1$--$10$ for $P_3$, all of $1$--$17$ except 9 for $P_2$, and
+the odd counts up to 13 for $P_1$. For instance, at $c=2$ for $P_1$
+there is a single seven-edge cycle through zero. Its successive weights
+are $1,0,1,0,0,0,0$. Every positive-length return has positive weight,
+even though the line totals themselves can be balanced along one axis.
+
+As an independent check, explicit convolution of the three profiles was
+used to reconstruct the graphs and compute shortest return weights by
+all-pairs shortest paths. For $P_2$ at $c=9$ the minimum weight of a
+nonempty return is 19. For $P_1$ it equals $c$ in each of the six
+nonempty graphs in the table.
+
+To reproduce the integer exclusion certificate and verify the attaining
+boards, run \texttt{python3 verify\_minima.py}. The script tests every
+positive $c$ below the displayed minima and verifies all rows and columns
+of each attaining board. These lower and upper bounds complete the
+proof.\hfill$\square$

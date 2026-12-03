@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz,hyperref}
+\definecolor{ink}{HTML}{23465D}
+\definecolor{accent}{HTML}{D08C45}
+\hypersetup{pdftitle={Magic squares for three heptominoes},pdfauthor={Yusuke Saito},
+ colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\shapeplot}[1]{%
+\begin{tikzpicture}[x=3.6mm,y=-3.6mm,baseline=(current bounding box.center)]
+  \foreach \i in {0,1,2,3,4}{
+    \filldraw[fill=ink,draw=white,line width=.45pt] (1,\i) rectangle +(1,1);}
+  \filldraw[fill=accent,draw=white,line width=.45pt] (2,0) rectangle +(1,1);
+  \filldraw[fill=accent,draw=white,line width=.45pt] (0,#1) rectangle +(1,1);
+\end{tikzpicture}}
+\begin{document}
+{\LARGE\bfseries Magic squares for three heptominoes\par}
+\vspace{4pt}
+{\large Yusuke Saito}\hfill 3 December 2026
+
+\textbf{Abstract.}
+We construct polyomino magic squares for all three heptominoes that remain
+marked unsolved on Erich Friedman's May 2007 problem page. In each packing,
+congruent copies of one shape occupy equally many cells in every row and
+column of an ordinary square board. A one-dimensional certificate balances
+the horizontal and vertical projections. A cyclic arrangement of smaller
+boards converts this balance into a packing without overlaps. The
+certificates for the three shapes require only four dozen nonzero
+coefficients in total. A separate finite-state argument gives the exact
+minimum common line counts of 11, 18 and 14, respectively. We determine
+the minimum numbers of copies for two of the three shapes.
+
+\section{The three pieces}
+A heptomino is the union of seven edge-connected unit grid cells. Friedman's
+question asks whether there is a positive number of copies of one such shape
+in a finite square grid so that each row and column contains the same
+number of occupied cells~\cite{monthly,list}. Copies may be translated,
+rotated or reflected. Each lies entirely inside the board and no two share
+a cell. Empty cells are allowed. The variant in which all pieces must touch
+to form a connected union is a separate problem~\cite{sicherman}.
+
+Write $P_k$ for the five-cell vertical bar with a cell added to the
+right of its top and one to the left of its row $k$, numbering from zero.
+Thus, in $(x,y)$ coordinates pointing right and down,
+\[
+ P_k=\{(1,y):0\le y\le4\}\cup\{(2,0),(0,k)\}.
+\]
+Figure~\ref{shapes} follows the left-to-right order in Friedman's current
+list of three cases. The fourth shape $P_4$ featured in an earlier list.
+Jandhyala proved that it cannot form a magic square. He also reported
+that a fractional relaxation for the other three pieces is feasible on
+larger boards, leaving their exact packing question open~\cite{jandhyala}.
+Our argument converts balanced projections into ordinary disjoint copies.
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{c@{\hspace{18mm}}c@{\hspace{18mm}}c}
+\shapeplot{3}&\shapeplot{2}&\shapeplot{1}\\[2pt]
+$P_3$&$P_2$&$P_1$
+\end{tabular}
+\caption{The three heptominoes. The two gold side cells specify the
+column projections and the second row containing two occupied cells.}
+\label{shapes}
+\end{figure}
+
+\textbf{Theorem.} For each $k\in\{1,2,3\}$ there exists a magic square for
+$P_k$. In the order $P_3,P_2,P_1$, respectively, the constructions below
+give actual boards of sides 42, 35 and 34, with 22, 18 and 14 occupied
+cells per line. The projection certificates supply a second proof of
+existence. For $P_2$ and $P_1$ the displayed packings also achieve the
+smallest possible numbers of pieces, namely 90 and 68.
+
+The projection criterion is proved in Section 2 and applied to explicit
+integer identities in Section 3. The smaller coordinate witnesses in
+Section 4 can also be verified directly. Appendix A determines the smallest
+common line counts across all board sizes. Appendix B treats the copy counts.
+
+\newpage
+\section{From balanced projections to an actual packing}
+For a shape $P$ in its bounding box, let $F$ and $G$ be its vectors of row
+counts and column counts. For a vector $v$ of length $d$ and a board side
+$n\ge d$, let $E_j(v)$ consist of $j$ zeros, then $v$, then $n-d-j$
+zeros, where $0\le j\le n-d$. Write $v^*$ for its reversal.
+
+\textbf{Projection criterion.} A free polyomino $P$ has a magic square
+if and only if, for some integer $n$, there are nonnegative rational
+weights on translates $E_j(F),E_j(F^*)$ and $E_j(G),E_j(G^*)$ with
+the following properties:
+\begin{enumerate}
+\item The total weight of the $F$-type vectors equals the total weight
+of the $G$-type vectors.
+\item The weighted sum of all these vectors is $c\ones_n$ for some $c>0$.
+\end{enumerate}
+If $F=G$ or a profile is palindromic, the types may still be distinguished
+when counting their weights.
+
+\textit{Proof.}
+Given a packing with line count $h$, collect the row and column vectors
+of every tile. Each tile contributes one vector of each type, regardless of
+its orientation. The vector sum is $2h\ones_n$, giving necessity.
+
+Conversely, clear denominators in a certificate. Repeat each vector according
+to its integer weight. Match the list of $F$-type vectors bijectively with
+the list of $G$-type vectors. For each matched pair we can place a single
+copy $T$ of $P$ in an $n\times n$ board with the former as its row vector
+and the latter as its column vector: reflecting vertically and horizontally
+sets the two reversal signs independently, and translating sets the two
+starting indices independently. Retain $T$ and its transpose $T^{\mathsf T}$.
+The resulting list of tiles may have collisions. Counted with multiplicity,
+its row totals and its column totals both equal $c\ones_n$, with $c$
+now scaled to an integer.
+
+Partition the list into $q$ sheets $S_0,\ldots,S_{q-1}$, each containing
+pairwise disjoint tiles. Such a partition always exists because a single
+tile can occupy a sheet by itself. Partition a $qn\times qn$ board into
+$q\times q$ blocks, each of side $n$. In block row $i$, block column $j$,
+put sheet $S_{(j+i)\bmod q}$. A global row of fixed local index passes
+once through each sheet. Its count is the sum of the corresponding
+local row counts, namely $c$. The same argument applies to global columns.
+Different blocks have disjoint cells and each sheet is internally disjoint.
+This gives a finite, ordinary square packing.\hfill$\square$
+
+The criterion is existential in the board size. Data found for an auxiliary
+side $n$ may produce a square larger than $n$. Its interest for this puzzle
+is that the search can be conducted on two line profiles, then the
+result can be checked with integer arithmetic.
+
+\newpage
+\section{The three certificates}
+For all three shapes, $G=(1,5,1)$. The row vectors in the order of
+Figure~\ref{shapes} are
+\[
+ F_3=(2,1,1,2,1),\qquad F_2=(2,1,2,1,1),\qquad F_1=(2,2,1,1,1).
+\]
+We take $n=28$. For a profile $v$ of length $d$ define
+\[
+ H_j(v)=E_j(v)+E_{28-d-j}(v^*).
+\]
+This is the sum of one shifted profile and its reversal across the entire
+board. In Table~\ref{certs}, an entry $j{:}a$ represents $aH_j(v)$.
+A missing index has weight zero.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}clp{.73\linewidth}@{}}
+\toprule
+Piece & Profile & Starting indices and weights \\ \midrule
+$P_3$ & $F_3$ & $0{:}15,\ 4{:}7,\ 5{:}1,\ 7{:}3,\ 11{:}6,\ 15{:}1$\\
+ & $G$ & $0{:}3,\ 1{:}3,\ 4{:}4,\ 5{:}4,\ 6{:}1,\ 7{:}3,\ 8{:}4,\ 9{:}4,\ 10{:}2,\ 11{:}3,\ 12{:}2$\\[3pt]
+$P_2$ & $F_2$ & $0{:}16,\ 3{:}10,\ 4{:}4,\ 6{:}1,\ 8{:}2,\ 10{:}1,\ 15{:}1,\ 17{:}1$\\
+ & $G$ & $0{:}4,\ 4{:}2,\ 5{:}2,\ 6{:}3,\ 7{:}3,\ 8{:}5,\ 9{:}3,\ 10{:}5,\ 11{:}4,\ 12{:}5$\\[3pt]
+$P_1$ & $F_1$ & $0{:}14,\ 2{:}3,\ 5{:}1,\ 19{:}2,\ 21{:}8$\\
+ & $G$ & $4{:}1,\ 6{:}4,\ 7{:}3,\ 8{:}4,\ 9{:}4,\ 10{:}4,\ 11{:}4,\ 12{:}4$\\
+\bottomrule
+\end{tabular}
+\caption{Integer certificates for the left, middle and right pieces of
+Figure~\ref{shapes}. Each pair of profile rows can be checked independently.}
+\label{certs}
+\end{table}
+
+Let $a_j$ and $b_j$ denote the two rows for each piece. Direct addition gives
+\[
+ \sum_j a_j=\sum_j b_j=c,\qquad
+ \sum_j a_j H_j(F_k)+\sum_j b_j H_j(G)=c\ones_{28},
+ \quad (k,c)=(3,33),(2,36),(1,28).
+\]
+For example, the first coordinate for $P_3$ is
+$15\cdot2+3\cdot1=33$. All entries occur in reverse-symmetric pairs, so
+checking the first 14 coordinates suffices. Before packing, the list
+contains $2c$ matched pairs and $4c$ tiles counting all transposes.
+Applying the projection criterion, even with one tile per sheet, already
+proves the theorem. In this form the board sides are $3{,}696$,
+$4{,}032$ and $3{,}136$, respectively.
+
+\input{packing.tex}
+\input{minima.tex}
+\input{pieces.tex}
+\end{document}

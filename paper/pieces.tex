@@ -1,0 +1,51 @@
+\newpage
+\section{Minimum numbers of pieces}
+Let $N_k$ denote the smallest number of copies in any magic square
+for $P_k$. We enumerate the possibilities below the respective search
+thresholds $U_3=132$, $U_2=108$ and $U_1=68$. For any board of side
+$n$ and line count $c$ with fewer than $U_k$ copies we must have
+\[
+ m(P_k)\le c\le n,\qquad 7\mid nc,\qquad T=nc/7<U_k.
+\]
+In particular $c^2<7U_k$ and $n\le\lfloor(7U_k-1)/c\rfloor$.
+Thus, unlike the minimum-line-count problem, only finitely many pairs
+$(n,c)$ need be checked below these thresholds.
+
+Fix one such pair. In the graph of Appendix A, associate to the edge
+that starts $(f,r,g)$ profiles the long-profile count $\ell=f+r$.
+For every state $v$, let $L_i(v)$ be the set of long-profile counts on
+walks of exactly $i$ steps from zero to $v$. Initially $L_0(0)=\{0\}$
+and the other sets are empty. The update is
+\[
+ L_{i+1}(v)=\bigcup_{u\mathrel{\to}v}\{t+\ell(u,v):t\in L_i(u)\}.
+\]
+We need two projections, each of length $n$. Across the two axes, the
+total number of long profiles among the $T$ tiles is $T$. Hence a
+necessary condition on the final set is
+\[
+        \text{there is some }a\in L_n(0)\text{ with }T-a\in L_n(0).
+\]
+As in Appendix A the recurrence can use only the states that lie on a
+walk returning to zero. The implementation uses one bit per possible
+count and evaluates the set update by shifts and unions.
+
+Evaluating these recurrences throughout the stated ranges leaves the
+following possibilities below the three thresholds.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Shape & Threshold $U_k$ & Candidate side & Line count & Copies\\\midrule
+$P_3$ & 132 & 35 & 22 & 110\\
+$P_2$ & 108 & 35 & 18 & 90\\
+$P_1$ & 68 & \multicolumn{3}{c}{No smaller candidate}\\\bottomrule
+\end{tabular}
+\end{center}
+
+For $P_3$ the pairs of long-profile counts, up to exchange of axes, are
+$(53,57),(54,56)$ and $(55,55)$. For $P_2$ they are $(42,48)$ and
+$(44,46)$. The finite enumeration can be reproduced by
+\texttt{python3 verify\_piece\_bounds.py}.
+
+The 35-square and 34-square in Figure~\ref{boards} give $N_2=90$ and
+$N_1=68$, respectively. For $P_3$ the table and the 132-piece witness
+leave exactly two possibilities, $N_3\in\{110,132\}$.

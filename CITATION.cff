@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the research note and its coordinate certificates."
+type: software
+title: "Magic squares for three heptominoes"
+authors:
+  - family-names: Saito
+    given-names: Yusuke
+date-released: 2026-12-03
+repository-code: "https://github.com/retortpasta/balanced-heptomino-squares"
+license:
+  - MIT
+  - CC-BY-4.0

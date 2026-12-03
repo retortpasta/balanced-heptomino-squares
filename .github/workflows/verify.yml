@@ -1,0 +1,17 @@
+name: Check all three heptomino packings
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Expand every tile and count every row and column
+        run: python3 -B verify.py
+      - name: Check the integer identities in the paper
+        run: python3 -B verify_profiles.py
+      - name: Prove the globally optimal line counts
+        run: python3 -B verify_minima.py
+      - name: Check the piece-count bounds at every candidate board size
+        run: python3 -B verify_piece_bounds.py

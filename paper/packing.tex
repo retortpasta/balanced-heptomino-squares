@@ -1,0 +1,54 @@
+\newpage
+\section{Compact coordinate witnesses}
+The following coordinate witnesses give smaller packings unrelated to the
+particular coefficients in Table~\ref{certs}. Each consists of a single
+square sheet. They can therefore be verified simply by drawing the pieces
+and counting the occupied cells along each line.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{boards.pdf}
+\caption{Certified packings, with the orientation of each piece shown in
+Figure~\ref{shapes}. Each colored polygon is one tile. All three boards use the same
+geometric scale.}
+\label{boards}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Shape & Board side & Copies & Occupied cells & Cells per line\\\midrule
+$P_3$ & 42 & 132 & 924 & 22\\
+$P_2$ & 35 & 90 & 630 & 18\\
+$P_1$ & 34 & 68 & 476 & 14\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Verification.}
+The certificate in Table~\ref{certs} suffices to reproduce the existence
+proof independently of any optimization software. The repository accompanying
+this paper supplies the sheet coordinates in \texttt{certificates.json} and a standard-library checker. Run
+\texttt{python3 verify.py} to check each seven-cell placement, containment in
+its block and absence of overlaps, then to reconstruct the three boards and
+count every occupied cell in each row and column.
+
+Friedman's original question also asks for the fewest possible copies.
+Sicherman studies the additional connectedness requirement and describes
+Kurchan's extension to other board sizes~\cite{sicherman}. Our constructions
+answer the existence question for the three pieces in Figure~\ref{shapes};
+Appendix B studies their minimum copy counts.
+The note is unrefereed and makes no claim of priority. OpenAI Codex assisted
+with the mathematical exploration, computation and preparation of the text.
+
+\begin{thebibliography}{9}
+\bibitem{monthly} E. Friedman, \emph{Problem of the Month, May 2007},
+Math Magic. \url{https://erich-friedman.github.io/mathmagic/0507.html}.
+\bibitem{list} E. Friedman, \emph{Unsolved Problems from Math Magic},
+Problem 15. \url{https://erich-friedman.github.io/mathmagic/unsolved.html}.
+\bibitem{sicherman} G. Sicherman, \emph{Connected Polyomino Magic Squares},
+rev. 2022. \url{https://sicherman.net/neq/neqcon.html}.
+\bibitem{jandhyala} V. Jandhyala, \emph{Seven problems from Erich
+Friedman's Math Magic}, 2026, section on Problem 15.
+\href{https://github.com/jvvk/mathematics/blob/main/math-magic-problems/paper/paper.tex}{Preprint source};
+\url{https://vamshij.com/research/math-magic-problems/}.
+\end{thebibliography}
